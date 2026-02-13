@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeCraft - Curso CSS Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white flex flex-col min-h-screen">
+    <input type="checkbox" id="menu-toggle" class="hidden peer">
+
+    <!-- Icono hamburguesa (hermano del checkbox) -->
+    <label for="menu-toggle" class="cursor-pointer fixed top-4 right-4 z-[60] p-2 md:hidden peer-checked:hidden">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+        </svg>
+    </label>
+
+    <!-- Icono X (hermano del checkbox) -->
+    <label for="menu-toggle" class="cursor-pointer fixed top-4 right-4 z-[60] p-2 hidden peer-checked:block md:hidden">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+    </label>
+
+    <header
+        class="flex justify-between items-center p-4 sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-zinc-800">
+        <h4 class="text-2xl font-bold">CodeCraft</h4>
+
+        <nav class="flex items-center">
+            <!-- Espacio vacío en móvil para balancear el header -->
+            <div class="w-12 md:hidden"></div>
+
+            <!-- Menú desktop (siempre visible en desktop) -->
+            <div class="hidden md:flex md:flex-row md:space-x-8">
+                <a href="#" class="text-base font-semibold hover:text-blue-400 transition">Acerca de</a>
+                <a href="formulario.html"
+                    class="text-sm bg-white text-black px-8 py-2 rounded-full font-bold hover:bg-blue-500 hover:text-white transition-all">
+                    Ingresar al curso
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Menú móvil desplegable (hermano del checkbox) -->
+    <div
+        class="fixed inset-0 bg-black/95 backdrop-blur-sm flex flex-col items-center justify-center space-y-8 -translate-y-full peer-checked:translate-y-0 transition-transform duration-500 z-40 md:hidden">
+        <a href="#" class="text-3xl font-semibold hover:text-blue-400 transition">Acerca de</a>
+        <a href="formulario.html"
+            class="text-xl bg-white text-black px-8 py-3 rounded-full font-bold hover:bg-blue-500 hover:text-white transition-all">
+            Ingresar al curso
+        </a>
+    </div>
+
+    <main class="flex-grow">
+        <div class="relative w-full h-[400px] md:h-[600px] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&q=80&w=2000"
+                alt="Programación" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/60"></div>
+            <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-4 space-y-4">
+                <h1 class="font-extrabold text-white text-4xl md:text-6xl max-w-4xl">Domina CSS desde cero</h1>
+                <p class="text-gray-300 text-lg md:text-xl max-w-2xl">Domina el diseño web moderno y crea interfaces
+                    asombrosas.</p>
+                <a href="formulario.html"
+                    class="bg-white text-black font-bold py-3 px-8 rounded-full hover:bg-blue-500 hover:text-white transition-all shadow-lg inline-block transform hover:scale-105">
+                    Inscríbete ahora
+                </a>
+            </div>
+        </div>
+
+        <div class="p-12 text-center">
+            <h2 class="font-bold text-white text-3xl mb-4">Lo Que Aprenderás</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto italic">Un camino estructurado para convertirte en un experto.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-6 pb-12 max-w-7xl mx-auto">
+            <div
+                class="bg-zinc-900 p-8 rounded-3xl shadow-xl border border-zinc-800 transition-all duration-300 hover:scale-[1.02] group">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 border border-white/5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M9.71 16.29 5.41 12l4.3-4.29-1.42-1.42L2.59 12l5.7 5.71zm6 1.42 5.7-5.71-5.7-5.71-1.42 1.42 4.3 4.29-4.3 4.29z">
+                        </path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Fundamentos</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Conceptos base, selectores y el modelo de caja
+                    explicado paso a paso.</p>
+            </div>
+            <div
+                class="bg-zinc-900 p-8 rounded-3xl shadow-xl border border-zinc-800 transition-all duration-300 hover:scale-[1.02] group">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 border border-white/5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M9 2h2v3H9zM2 9h3v2H2zm18.37 4.93c.38-.15.63-.52.63-.92s-.24-.77-.62-.93l-12-5a.98.98 0 0 0-1.09.22c-.29.29-.37.72-.22 1.09l5 12c.16.37.52.62.92.62.41 0 .77-.25.92-.63l1.44-3.59 4.93 4.93 1.41-1.41-4.93-4.93 3.59-1.44Z">
+                        </path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Técnicas avanzadas</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Flexbox, Grid Layout y posicionamiento profesional para
+                    interfaces modernas.</p>
+            </div>
+            <div
+                class="bg-zinc-900 p-8 rounded-3xl shadow-xl border border-zinc-800 transition-all duration-300 hover:scale-[1.02] group">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 border border-white/5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="m19.94 7.68-.03-.09a.8.8 0 0 0-.2-.29l-5-5c-.09-.09-.19-.15-.29-.2l-.09-.03a.8.8 0 0 0-.26-.05c-.02 0-.04-.01-.06-.01H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-12Z">
+                        </path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Proyectos Reales</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Crea sitios reales mientras aprendes. Práctica
+                    constante sobre teoría.</p>
+            </div>
+            <div
+                class="bg-zinc-900 p-8 rounded-3xl shadow-xl border border-zinc-800 transition-all duration-300 hover:scale-[1.02] group">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 border border-white/5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M13.4 2.1c-3.16-.43-6.24.6-8.47 2.83S1.67 10.25 2.1 13.4c.53 3.89 3.46 7.21 7.29 8.25.86.23 1.74.35 2.62.35h.14c1.03-.02 1.97-.55 2.52-1.43.54-.88.6-1.95.15-2.88">
+                        </path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Responsivo</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Adapta tus webs a cualquier dispositivo: móvil, tablet
+                    y PC.</p>
+            </div>
+        </div>
+
+        <section class="bg-zinc-950 py-20 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">Lo que dicen nuestros alumnos</h2>
+                    <p class="text-gray-400 italic">Únete a cientos de desarrolladores que ya han transformado su
+                        carrera.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div
+                        class="bg-zinc-900 p-8 rounded-3xl border border-zinc-800 shadow-lg flex flex-col justify-between">
+                        <p class="text-gray-300 italic mb-6">"El mejor curso de CSS que he tomado. El enfoque basado en
+                            proyectos me ayudó a entender Grid y Flexbox de una vez por todas."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://i.pravatar.cc/150?u=marcos" alt="Usuario"
+                                class="w-12 h-12 rounded-full border-2 border-blue-500">
+                            <div>
+                                <h4 class="font-bold text-white">Marcos Silva</h4>
+                                <span class="text-xs text-blue-400">Frontend Developer</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-zinc-900 p-8 rounded-3xl border border-zinc-800 shadow-lg flex flex-col justify-between">
+                        <p class="text-gray-300 italic mb-6">"Gracias a CodeCraft pasé de hacer webs que parecían de los
+                            90 a interfaces modernas y profesionales en semanas."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://i.pravatar.cc/150?u=elena" alt="Usuario"
+                                class="w-12 h-12 rounded-full border-2 border-purple-500">
+                            <div>
+                                <h4 class="font-bold text-white">Elena Méndez</h4>
+                                <span class="text-xs text-purple-400">Diseñadora UI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-zinc-900 p-8 rounded-3xl border border-zinc-800 shadow-lg flex flex-col justify-between">
+                        <p class="text-gray-300 italic mb-6">"La sección de diseño responsivo vale oro. Por fin entiendo
+                            cómo usar Tailwind correctamente para cualquier pantalla."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://i.pravatar.cc/150?u=javier" alt="Usuario"
+                                class="w-12 h-12 rounded-full border-2 border-green-500">
+                            <div>
+                                <h4 class="font-bold text-white">Javier Aranda</h4>
+                                <span class="text-xs text-green-400">Fullstack Dev</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-zinc-800 p-8 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="#" class="text-gray-400 text-sm hover:text-white transition">Contáctanos</a>
+                <a href="#" class="text-gray-400 text-sm hover:text-white transition">Términos de uso</a>
+                <a href="#" class="text-gray-400 text-sm hover:text-white transition">Privacidad</a>
+            </div>
+            <p class="text-gray-500 text-sm">© 2026 CodeCraft. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
